@@ -154,19 +154,20 @@ address { font-style: normal; }
 .hero__slide--3 { animation: heroFade 30s ease-in-out 12s infinite; }
 .hero__slide--4 { animation: heroFade 30s ease-in-out 18s infinite; }
 .hero__slide--5 { animation: heroFadeLast 30s ease-in-out 24s infinite; }
-.hero__slide:not(.hero__slide--1) .hero__img { animation: none; transform: scale(1.02); filter: saturate(.85); }
+.hero__slide:not(.hero__slide--1) .hero__img { animation: none; transform: scale(1.02); filter: saturate(1); }
 @keyframes heroFade { 0% { opacity: 0; } 4%, 24% { opacity: 1; } 28%, 100% { opacity: 0; } }
 @keyframes heroFadeLast { 0% { opacity: 0; } 4%, 20% { opacity: 1; } 24%, 100% { opacity: 0; } }
-@keyframes heroIn { from { transform: scale(1.14); filter: saturate(.4); } to { transform: scale(1.02); filter: saturate(.85); } }
-.hero__shade {
-  background:
-    linear-gradient(180deg, rgba(9,12,28,.82) 0%, rgba(9,12,28,.35) 30%, rgba(9,12,28,.55) 62%, rgba(9,12,28,.97) 100%),
-    linear-gradient(90deg, rgba(33,48,162,.42), rgba(9,12,28,0) 60%);
-}
+@keyframes heroIn { from { transform: scale(1.14); filter: saturate(.4); } to { transform: scale(1.02); filter: saturate(1); } }
+/* Das Foto bleibt hell; dunkel ist nur der untere Rand (Fakten-Leiste) ... */
+.hero__shade { background: linear-gradient(180deg, rgba(9,12,28,0) 55%, rgba(9,12,28,.6) 84%, rgba(9,12,28,.86) 100%); }
+/* ... und ein weicher Schatten direkt hinter dem Textblock, damit die weiße Schrift lesbar bleibt */
+.hero__in { position: relative; }
+.hero__in::before { content: ""; position: absolute; z-index: -1; left: -12vw; right: 12%; top: -50px; bottom: -40px; background: rgba(9,12,28,.66); filter: blur(55px); pointer-events: none; }
 /* Lichtkegel folgt der Maus */
 .hero__spot { background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 35%), rgba(133,147,236,.2), transparent 62%); transition: opacity .6s; mix-blend-mode: screen; }
-.hero__in { padding-bottom: clamp(48px, 8vh, 90px); }
-.hero__kicker { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; color: var(--blue-l); }
+.hero__in { padding-bottom: clamp(48px, 8vh, 90px); text-shadow: 0 1px 3px rgba(9,12,28,.45), 0 2px 24px rgba(9,12,28,.55); }
+.hero__actions { text-shadow: none; }
+.hero__kicker { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; color: var(--ivory); }
 .hero__kicker .tline { animation: drawIn 1.4s var(--ease-io) .2s both; transform-origin: left; }
 @keyframes drawIn { from { transform: scaleX(0); } }
 .kicker__words { display: flex; gap: .9em; }
@@ -176,8 +177,10 @@ address { font-style: normal; }
 .kicker__words span:nth-child(3) { animation-delay: .75s; }
 .kicker__words span + span::before { content: "–"; margin-right: .9em; color: var(--on-dark); }
 
-.hero__title { font-size: clamp(40px, 6.6vw, 116px); font-weight: 300; line-height: .98; letter-spacing: -.035em; max-width: 20ch; margin-bottom: 46px; text-wrap: balance; }
+.hero__title { font-size: clamp(40px, 5.4vw, 96px); font-weight: 300; line-height: 1; letter-spacing: -.035em; margin-bottom: 46px; text-wrap: balance; }
 .hero__pre { display: block; font-size: max(14px, .2em); font-weight: 600; font-stretch: 125%; letter-spacing: .3em; text-transform: uppercase; color: var(--ivory); margin-bottom: 1.4em; animation: fadeUp 1s var(--ease) .3s both; }
+.hero__title .split { display: block; }
+.hero__title .split--sub { margin-top: .45em; font-size: .52em; line-height: 1.15; letter-spacing: -.02em; }
 /* Wörter erscheinen nacheinander mit Unschärfe → Schärfe */
 .split .w { display: inline-block; animation: blurIn 1.3s var(--ease) both; animation-delay: calc(.5s + var(--i) * 70ms); }
 @keyframes blurIn { from { opacity: 0; filter: blur(14px); transform: translateY(.25em); } }
@@ -203,6 +206,8 @@ address { font-style: normal; }
 .about__title em { font-style: normal; color: var(--blue-l); }
 .about__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); max-width: 1100px; margin-top: clamp(48px, 6vw, 84px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line-d); font-size: clamp(17px, 1.3vw, 19px); }
 .js .about__cols p:nth-child(2) { transition-delay: .12s; }
+
+.about__claim { display: flex; flex-wrap: wrap; gap: 10px 2em; margin-top: clamp(36px, 4vw, 56px); font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; color: var(--blue-l); }
 
 /* ---------- Laufband ---------- */
 .marquee { overflow: hidden; background: var(--ink); padding: 10px 0 clamp(70px, 9vw, 120px); }
@@ -232,9 +237,6 @@ address { font-style: normal; }
 .card p { font-size: 16.5px; line-height: 1.75; }
 .card__body { gap: 18px; }
 .card__note { padding: 12px 16px; border-left: 2px solid var(--navy); background: rgba(33,48,162,.06); font-size: 15px !important; line-height: 1.6 !important; color: var(--muted); }
-.checks { display: grid; gap: 10px; }
-.checks li { position: relative; padding-left: 34px; font-weight: 500; color: var(--ink); font-size: 15.5px; line-height: 1.5; }
-.checks li::before { content: ""; position: absolute; left: 0; top: .2em; width: 20px; height: 20px; border-radius: 50%; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z' fill='%23fff'/%3E%3C/svg%3E") center / 13px no-repeat; }
 
 /* ==========================================================================
    QUALITÄT – rotierendes Siegel
@@ -259,7 +261,7 @@ address { font-style: normal; }
    ========================================================================== */
 .contact { background: var(--ivory); color: var(--text); padding: clamp(110px, 13vw, 190px) 0; border-radius: 36px 36px 0 0; margin-top: -36px; position: relative; }
 .contact__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(40px, 6vw, 110px); align-items: end; }
-.contact__big { font-size: clamp(32px, 5vw, 84px); font-weight: 300; line-height: 1.05; letter-spacing: -.035em; color: var(--ink); }
+.contact__big { font-size: clamp(30px, 3.9vw, 66px); font-weight: 300; line-height: 1.05; letter-spacing: -.035em; color: var(--ink); }
 .contact__big em { font-style: normal; font-weight: 600; font-stretch: 112%; color: var(--navy); }
 .contact__lead { margin-top: 26px; max-width: 46ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.65; color: var(--text); }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
@@ -327,8 +329,11 @@ address { font-style: normal; }
   .hdr__tel { width: 46px; padding: 0; justify-content: center; }
   .hdr__tel span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hero { padding-top: 130px; }
-  .hero__shade { background: linear-gradient(180deg, rgba(9,12,28,.8) 0%, rgba(9,12,28,.45) 35%, rgba(9,12,28,.97) 85%); }
-  .hero__title { font-size: clamp(38px, 11vw, 56px); }
+  .hero__shade { background: linear-gradient(180deg, rgba(9,12,28,.6) 0%, rgba(9,12,28,.6) 50%, rgba(9,12,28,.8) 80%); }
+  .hero__in::before { display: none; }
+  .hero__title { font-size: clamp(30px, 10.5vw, 56px); }
+  .h-lg { font-size: clamp(22px, 7.2vw, 48px); }
+  .contact__big { font-size: clamp(22px, 7.6vw, 48px); }
   .hero__pre { font-size: 12px; }
   .kicker__words { flex-wrap: wrap; gap: .5em; font-size: 10.5px; letter-spacing: .22em; }
   .kicker__words span + span::before { margin-right: .5em; }
